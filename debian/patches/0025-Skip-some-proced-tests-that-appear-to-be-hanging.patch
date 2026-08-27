@@ -1,0 +1,77 @@
+From 275538190ff0b0a971fb302bff88e99efd4fc337 Mon Sep 17 00:00:00 2001
+From: Stefan Kangas <stefankangas@gmail.com>
+Date: Tue, 11 Mar 2025 01:01:33 +0100
+Subject: Skip some proced-tests that appear to be hanging
+
+Skip the same proced-tests that are now skipped upstream because they
+were hanging on darwin, since proced-tests has been intermittently been
+hanging on Debian too.  Just change the skip-when criteria in the
+upstream commit from 'darwin to t.
+
+Also skip the two tests that were already being skipped on darwin, since
+proced-tests was still hanging with those enabled in Debian.
+
+Orign: upstream, commit: 8ea65ac642c5ae29610ef6a14f852953821dee45)
+Added-by: Rob Browning <rlb@defaultvalue.org>
+Bug: https://debbugs.gnu.org/76898
+README-Debian: Some of the proced-tests are now skipped
+ They were hanging on the buildds and locally, so as with darwin
+ upstream, we now skip them too.
+---
+ test/lisp/proced-tests.el | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/test/lisp/proced-tests.el b/test/lisp/proced-tests.el
+index ecf23c5d037..a6f6a1c2a62 100644
+--- a/test/lisp/proced-tests.el
++++ b/test/lisp/proced-tests.el
+@@ -87,6 +87,7 @@ proced--assert-process-valid-cpu-refinement-explainer
+      #'proced--assert-process-valid-cpu-refinement-explainer)
+ 
+ (ert-deftest proced-format-test ()
++  (skip-when t) ; Bug#76898
+   (dolist (format '(short medium long verbose))
+     (proced--within-buffer
+      format
+@@ -94,6 +95,7 @@ proced-format-test
+      (proced--assert-emacs-pid-in-buffer))))
+ 
+ (ert-deftest proced-update-test ()
++  (skip-when t) ; Bug#76898
+   (proced--within-buffer
+    'short
+    'user
+@@ -101,6 +103,7 @@ proced-update-test
+    (proced--assert-emacs-pid-in-buffer)))
+ 
+ (ert-deftest proced-revert-test ()
++  (skip-when t) ; Bug#76898
+   (proced--within-buffer
+    'short
+    'user
+@@ -108,6 +111,7 @@ proced-revert-test
+    (proced--assert-emacs-pid-in-buffer)))
+ 
+ (ert-deftest proced-color-test ()
++  (skip-when t) ; Bug#76898
+   (let ((proced-enable-color-flag t))
+     (proced--within-buffer
+      'short
+@@ -116,7 +120,7 @@ proced-color-test
+ 
+ (ert-deftest proced-refine-test ()
+   ;; %CPU is not implemented on macOS
+-  (skip-when (eq system-type 'darwin))
++  (skip-when t)
+   (proced--within-buffer
+    'verbose
+    'user
+@@ -130,7 +134,7 @@ proced-refine-test
+        (forward-line)))))
+ 
+ (ert-deftest proced-refine-with-update-test ()
+-  (skip-when (eq system-type 'darwin))
++  (skip-when t)
+   (proced--within-buffer
+    'verbose
+    'user

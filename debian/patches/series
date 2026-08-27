@@ -19,3 +19,8 @@
 0019-Boost-BASE_PURESIZE-in-attempt-to-fix-build-on-32-bi.patch
 0020-Disable-server-tests-server-force-stop-keeps-frames-.patch
 0021-Disable-emacs-module-tests.el.patch
+0022-Mark-esh-proc-test-kill-pipeline-as-unstable-for-now.patch
+0023-src-image.c-svg_load_image-Fix-off-by-one-mistake-bu.patch
+0024-bytecomp-tests-dest-mountpoint-only-run-test-if-bwra.patch
+0025-Skip-some-proced-tests-that-appear-to-be-hanging.patch
+0026-Mitigate-arbitrary-code-execution-vulnerability.patch
