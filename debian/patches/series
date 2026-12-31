@@ -19,3 +19,14 @@
 0019-Boost-BASE_PURESIZE-in-attempt-to-fix-build-on-32-bi.patch
 0020-Disable-server-tests-server-force-stop-keeps-frames-.patch
 0021-Disable-emacs-module-tests.el.patch
+0022-Mark-esh-proc-test-kill-pipeline-as-unstable-for-now.patch
+0023-src-image.c-svg_load_image-Fix-off-by-one-mistake-bu.patch
+0024-bytecomp-tests-dest-mountpoint-only-run-test-if-bwra.patch
+0025-Skip-some-proced-tests-that-appear-to-be-hanging.patch
+0026-Mitigate-arbitrary-code-execution-vulnerability.patch
+0027-CVE-2026-77219.patch
+0028-CVE-2026-79992_CVE-2026-108976.patch
+0029_CVE-2026-96442.patch
+0030-CVE-2026-149590.patch
+0031-CVE-2026-155801.patch
+0032-CVE-2026-155802.patch
